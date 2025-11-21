@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="fw-bold text-dark">👨‍🏫 Teacher Dashboard</h2>
+        <p class="text-muted">Manage your courses and student attendance.</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5>My Courses</h5>
+                    <h2 class="fw-bold mb-0">{{ courses.count }}</h2>
+                </div>
+                <i class="fa-solid fa-book fa-3x opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-warning text-dark p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5>Pending Requests</h5>
+                    <h2 class="fw-bold mb-0">{{ pending_enrollments.count }}</h2>
+                </div>
+                <i class="fa-solid fa-user-clock fa-3x opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-success text-white p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5>System Status</h5>
+                    <h5 class="mb-0">Active</h5>
+                </div>
+                <i class="fa-solid fa-server fa-3x opacity-50"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-white fw-bold py-3">
+                <i class="fa-solid fa-bell text-warning me-2"></i> Enrollment Requests
+            </div>
+            <div class="card-body">
+                {% if pending_enrollments %}
+                    <ul class="list-group list-group-flush">
+                    {% for req in pending_enrollments %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>
+                                <strong>{{ req.student.first_name }}</strong> wants to join 
+                                <span class="badge bg-secondary">{{ req.course.name }}</span>
+                            </span>
+                            <a href="{% url 'approve_enrollment' req.id %}" class="btn btn-success btn-sm">
+                                <i class="fa-solid fa-check"></i> Approve
+                            </a>
+                        </li>
+                    {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="fa-regular fa-circle-check fa-2x mb-2"></i><br>
+                        All caught up! No pending requests.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-white fw-bold py-3">
+                <i class="fa-solid fa-list-check text-primary me-2"></i> Mark Attendance
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    {% for c in courses %}
+                        <a href="{% url 'mark_attendance' c.id %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1 fw-bold">{{ c.name }}</h6>
+                                <small class="text-muted">Click to view sheet</small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </a>
+                    {% empty %}
+                        <p class="text-center text-muted">You have no courses assigned yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

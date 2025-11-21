@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <div class="text-center mb-4">
+                <h2 class="text-primary fw-bold">Create Account</h2>
+                <p class="text-muted">Join the School Management System</p>
+            </div>
+            
+            <form method="POST">
+                {% csrf_token %}
+                
+                {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Please fix the errors below.
+                    </div>
+                {% endif %}
+
+                <!-- Loop through form fields to style them automatically -->
+                {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label fw-bold">{{ field.label }}</label>
+                    <!-- We add the 'form-control' class to every input for Bootstrap styling -->
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="fa-solid fa-pen"></i></span>
+                        {{ field }} 
+                    </div>
+                    {% if field.help_text %}
+                        <small class="text-muted">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+                
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fa-solid fa-user-plus"></i> Sign Up
+                </button>
+            </form>
+
+            <div class="text-center mt-3">
+                <small>Already have an account? <a href="{% url 'login' %}" class="fw-bold">Login here</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Script to add Bootstrap classes to Django form fields -->
+<script>
+    var inputs = document.querySelectorAll('input, select');
+    inputs.forEach(function(input) {
+        input.classList.add('form-control');
+    });
+</script>
+{% endblock %}
